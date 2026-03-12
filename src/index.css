@@ -1,0 +1,333 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap');
+
+:root {
+  /* Fantasy Tavern Palette */
+  --color-bg-deep: #2c1810;
+  --color-bg-main: #3d2518;
+  --color-bg-warm: #4a2e1c;
+  --color-surface: #5c3a24;
+  --color-surface-light: #6b4530;
+
+  /* Wood Tones */
+  --color-wood-dark: #3a2010;
+  --color-wood-mid: #6b4530;
+  --color-wood-light: #8b6340;
+  --color-wood-highlight: #a67c52;
+
+  /* Gold / Accent */
+  --color-gold: #d4a04a;
+  --color-gold-bright: #e8b94a;
+  --color-gold-dim: #9e7a3a;
+  --color-gold-glow: rgba(212, 160, 74, 0.35);
+
+  /* Copper Accent */
+  --color-copper: #b87333;
+  --color-copper-light: #d4915a;
+
+  /* Blood Red */
+  --color-blood: #8b2020;
+  --color-blood-dim: #5a1515;
+
+  /* Teal Accent */
+  --color-accent-teal: #2a6b5a;
+
+  /* Text */
+  --color-text-main: #f0dcc0;
+  --color-text-warm: #e8cca0;
+  --color-text-muted: #9e8a70;
+  --color-text-gold: #e8b94a;
+  --color-text-dark: #2c1810;
+
+  /* Typography */
+  --font-header: 'Cinzel', serif;
+  --font-display: 'Cinzel Decorative', serif;
+  --font-body: 'Crimson Text', serif;
+  --font-ui: 'Lato', sans-serif;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+/* ===== Global Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-body);
+  font-size: 16px;
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* ===== Typography ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-header);
+  color: var(--color-text-gold);
+  margin: 0 0 var(--spacing-sm) 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+p {
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+/* ===== Buttons ===== */
+button {
+  font-family: var(--font-header);
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--color-text-main);
+  padding: 0;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dim);
+  border-radius: 4px;
+}
+
+/* ===== Wood Card (Main Component Style) ===== */
+.wood-card {
+  background:
+    linear-gradient(135deg, rgba(107, 69, 48, 0.6) 0%, rgba(90, 55, 30, 0.8) 50%, rgba(107, 69, 48, 0.6) 100%),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-wood-dark) 100%);
+  border: 2px solid var(--color-gold-dim);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  position: relative;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* Wood grain texture overlay */
+.wood-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(95deg,
+      transparent,
+      transparent 8px,
+      rgba(0, 0, 0, 0.03) 8px,
+      rgba(0, 0, 0, 0.03) 9px);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Top gold trim on card */
+.wood-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* ===== Ornate Frame (for special panels) ===== */
+.ornate-frame {
+  background:
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-wood-dark) 100%);
+  border: 3px solid var(--color-gold-dim);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  position: relative;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 2px 0 rgba(255, 255, 255, 0.1),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(212, 160, 74, 0.2);
+}
+
+/* Corner ornaments */
+.ornate-frame::before,
+.ornate-frame::after {
+  content: '⚜';
+  position: absolute;
+  font-size: 14px;
+  color: var(--color-gold);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ornate-frame::before {
+  top: -2px;
+  left: 8px;
+}
+
+.ornate-frame::after {
+  top: -2px;
+  right: 8px;
+}
+
+/* ===== Plaque Button (Tavern-style interactive element) ===== */
+.plaque-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background:
+    linear-gradient(180deg, var(--color-wood-highlight) 0%, var(--color-wood-mid) 40%, var(--color-wood-dark) 100%);
+  border: 2px solid var(--color-gold-dim);
+  border-radius: var(--radius-md);
+  color: var(--color-text-warm);
+  font-family: var(--font-header);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.plaque-btn:hover {
+  border-color: var(--color-gold-bright);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 20px var(--color-gold-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+}
+
+.plaque-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== Modern Inputs ===== */
+input[type="text"],
+input[type="number"],
+input[type="password"],
+input[type="email"],
+textarea {
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--color-gold-dim);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-warm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  outline: none;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--color-gold-bright);
+  box-shadow: 0 0 12px var(--color-gold-glow);
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+/* Remove number input arrows */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ===== Ornate Divider ===== */
+.ornate-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: var(--spacing-md) 0;
+  position: relative;
+}
+
+.ornate-divider::after {
+  content: '◆';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--color-gold);
+  font-size: 10px;
+  background: var(--color-bg-main);
+  padding: 0 8px;
+}
+
+/* ===== Backward compat: paper-card maps to wood-card ===== */
+.paper-card {
+  background:
+    linear-gradient(135deg, rgba(107, 69, 48, 0.6) 0%, rgba(90, 55, 30, 0.8) 50%, rgba(107, 69, 48, 0.6) 100%),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-wood-dark) 100%);
+  border: 2px solid var(--color-gold-dim);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  position: relative;
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ===== Utility ===== */
+.text-gold {
+  color: var(--color-text-gold);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-copper {
+  color: var(--color-copper-light);
+}
